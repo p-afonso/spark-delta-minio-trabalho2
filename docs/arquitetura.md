@@ -1,42 +1,57 @@
-﻿# Arquitetura do Pipeline
+# Arquitetura
 
-## Visao Geral
+## Medallion Architecture
 
-O pipeline segue a **Arquitetura Medallion**, movendo os dados em camadas progressivas de qualidade.
+O pipeline move os dados por camadas progressivas de qualidade e estrutura:
 
 ```mermaid
 graph LR
-    SQL["SQL Server\n(Fonte)"]
-    LZ["MinIO\nLanding Zone\n(CSV bruto)"]
-    BR["MinIO\nBronze\n(Delta Lake)"]
-    NB["Spark\nNotebooks"]
+    SQL["SQL Server 2022\nMarketplaceDB\n11 tabelas"]
+    LZ["MinIO\nlanding-zone\nCSV bruto"]
+    BR["MinIO\nbronze\nDelta Lake"]
 
-    SQL -->|"01 - Extracao\npyodbc + Spark"| LZ
-    LZ -->|"02 - Conversao\nSpark + Delta"| BR
-    BR -->|"03 - DML\nINSERT/UPDATE/DELETE"| BR
-    NB -.->|"orquestra"| SQL
-    NB -.->|"orquestra"| LZ
-    NB -.->|"orquestra"| BR
+    SQL -->|"pyodbc → Spark\nNotebook 01"| LZ
+    LZ -->|"Spark + Delta\nNotebook 02"| BR
+    BR -->|"DML + Time Travel\nNotebook 03"| BR
 ```
 
-## Camadas
+| Camada | Bucket | Formato | Responsável |
+|--------|--------|---------|-------------|
+| Origem | SQL Server (`MarketplaceDB`) | Tabelas relacionais | Notebook 00 |
+| Landing Zone | `landing-zone` | CSV (um diretório por tabela) | Notebook 01 |
+| Bronze | `bronze` | Delta Lake (Parquet + `_delta_log/`) | Notebooks 02–03 |
 
-| Camada | Storage | Formato | Notebook |
-|--------|---------|---------|----------|
-| Origem | SQL Server | Tabelas relacionais | `00_setup_sqlserver` |
-| Landing Zone | MinIO (`landing-zone`) | CSV | `01_sqlserver_to_minio` |
-| Bronze | MinIO (`bronze`) | Delta Lake (Parquet + `_delta_log`) | `02_csv_to_delta` + `03_dml_delta` |
+---
 
-## Infraestrutura (Docker)
+## Infraestrutura
+
+Dois containers gerenciados pelo `docker-compose.yml`:
 
 ```mermaid
 graph TB
     DC["docker-compose.yml"]
-    SQL["SQL Server 2022\nlocalhost:1433"]
-    MINIO["MinIO\nAPI: localhost:9020\nConsole: localhost:9001"]
+    SQL["SQL Server 2022\nlocalhost:1433\nSA_PASSWORD: Spark@2025!"]
+    MINIO["MinIO\nAPI → localhost:9020\nConsole → localhost:9001"]
     DC --> SQL
     DC --> MINIO
 ```
 
-- **SQL Server**: banco relacional de origem com 9 tabelas do marketplace
-- **MinIO**: object storage S3-compativel para landing zone e camada bronze
+Ambos usam volumes nomeados (`sqlserver-data`, `minio-data`) para persistência entre reinicializações.
+
+---
+
+## Fluxo de dados no Notebook 01
+
+O padrão de extração é intencional: **pyodbc → pandas → Spark**, em vez de JDBC direto.
+
+```
+SQL Server
+  └─ pyodbc (ODBC Driver 18)
+       └─ pandas DataFrame
+            └─ spark.createDataFrame()
+                 └─ .write.csv() → s3a://landing-zone/{tabela}/
+```
+
+Essa escolha evita a necessidade de configurar o driver JDBC do SQL Server no classpath do Spark,
+simplificando o ambiente de desenvolvimento. A limitação é que a paralelização ocorre apenas na
+etapa de escrita, não na leitura.

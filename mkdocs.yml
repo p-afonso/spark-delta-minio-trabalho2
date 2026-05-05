@@ -63,3 +63,4 @@ nav:
   - Arquitetura: arquitetura.md
   - Delta Lake: delta.md
   - Pipeline: pipeline.md
+  - Tabelas Gerenciadas vs Nao Gerenciadas: tabelas.md

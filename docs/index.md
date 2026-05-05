@@ -1,62 +1,47 @@
-﻿# Delta Lake com MinIO e SQL Server
+# Delta Lake com MinIO e SQL Server
 
-## Contextualizacao do Trabalho
+## Sobre o Trabalho
 
-Este trabalho foi desenvolvido como requisito parcial para a disciplina de **Engenharia de Dados** na Pos-Graduacao.
-O objetivo e demonstrar na pratica a construcao de um **pipeline de dados** utilizando
-**Apache Spark + Delta Lake + MinIO + SQL Server**, seguindo a **Arquitetura Medallion**.
+Este projeto é o **Trabalho 2** da disciplina de Engenharia de Dados (Pós-Graduação), orientado pelo
+**Prof. Jorge Lima da Silva**. O objetivo é construir um pipeline completo de dados seguindo a
+**Arquitetura Medallion**, desde a extração de um banco relacional até operações ACID em Delta Lake.
 
-### Alunos
+| Aluno | |
+|-------|-|
+| Gabriel Pagnan | |
+| Pedro Afonso | |
+| Luan | |
 
-| Nome |
-|------|
-| Gabriel Pagnan |
-| Pedro Afonso |
-| Luan |
-
-**Professor:** Prof. Jorge Lima da Silva
-
-### Repositorio de Referencia
-
-- [spark-delta-minio-sqlserver](https://github.com/jlsilva01/spark-delta-minio-sqlserver)
+Repositório de referência utilizado como base: [jlsilva01/spark-delta-minio-sqlserver](https://github.com/jlsilva01/spark-delta-minio-sqlserver)
 
 ---
 
-## Cenario: Marketplace de Maquinas Pesadas
+## Cenário
 
-O mesmo cenario do Trabalho 1 e utilizado aqui, porem agora com uma arquitetura de dados mais robusta.
-Os dados do marketplace sao armazenados em **SQL Server**, extraidos para o **MinIO** em formato CSV
-(landing zone) e convertidos para **Delta Lake** (camada bronze).
+Os dados simulam um **Marketplace de Máquinas Pesadas** — plataforma onde vendedores anunciam
+equipamentos (tratores, retroescavadeiras, guindastes) e compradores fazem propostas de aquisição.
+
+O banco relacional de origem possui 11 tabelas organizadas em três domínios:
+
+```
+Catálogo       → tipo_maquina, marca, modelo
+Localização    → estado, municipio
+Atores         → vendedor, comprador
+Negócio        → maquina, anuncio, proposta, transacao
+```
 
 ---
 
-## Tecnologias Utilizadas
+## Tecnologias
 
-| Tecnologia | Versao | Papel |
+| Tecnologia | Versão | Papel |
 |------------|--------|-------|
-| Apache Spark | 3.5.3 | Motor de processamento distribuido |
+| Apache Spark | 3.5.3 | Motor de processamento distribuído |
 | Delta Lake | 3.2.0 | Formato ACID sobre Parquet |
-| MinIO | latest | Object storage S3-compativel |
-| SQL Server | 2022 | Banco de dados relacional de origem |
-| Python | 3.11 | Linguagem principal |
-| Docker Compose | v2+ | Orquestracao dos containers |
-| UV | latest | Gerenciador de pacotes Python |
+| MinIO | latest | Object storage S3-compatível (landing zone e bronze) |
+| SQL Server | 2022 | Banco relacional de origem |
+| Python | 3.11 | Linguagem principal dos notebooks |
+| Docker Compose | v2+ | Orquestração dos containers |
+| UV | latest | Gerenciador de dependências Python |
 
----
-
-## Estrutura do Repositorio
-
-```
-spark-trabalho-2/
-+-- docker-compose.yml       <- SQL Server + MinIO
-+-- pyproject.toml           <- Dependencias Python
-+-- .env.example             <- Variaveis de ambiente
-+-- mkdocs.yml               <- Configuracao da documentacao
-+-- notebooks/
-|   +-- 00_setup_sqlserver.ipynb    <- Criacao das tabelas
-|   +-- 01_sqlserver_to_minio.ipynb <- Extracao para MinIO
-|   +-- 02_csv_to_delta.ipynb       <- Conversao para Delta Lake
-|   +-- 03_dml_delta.ipynb          <- Operacoes DML
-+-- data/                    <- CSVs com dados iniciais
-+-- docs/                    <- Documentacao MkDocs
-```
+> Para instalação e execução, consulte o [README](https://github.com/p-afonso/spark-delta-minio-trabalho2#readme) do repositório.
