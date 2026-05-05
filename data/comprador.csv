@@ -1,0 +1,6 @@
+﻿id,nome,cpf_cnpj,email,telefone,id_municipio
+1,Construtora Horizonte,98765432000111,compras@horizonte.com,(11)91111-2222,1
+2,Mineradora Vale Verde,87654321000122,maquinas@valeverde.com,(31)92222-3333,4
+3,Agropecuaria Bom Campo,76543210000133,equipamentos@bomcampo.com,(41)93333-4444,6
+4,Obras e Cia,65432109000144,diretoria@obraseciia.com,(21)94444-5555,3
+5,Terraplanagem Gauca,54321098000155,contato@terraplanagem.com,(51)95555-6666,5

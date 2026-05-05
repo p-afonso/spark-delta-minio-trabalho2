@@ -1,0 +1,3 @@
+﻿id,id_proposta,id_anuncio,id_comprador,id_vendedor,valor_final,data_transacao
+1,2,1,2,1,345000.00,2026-01-15
+2,4,3,4,3,190000.00,2026-01-23

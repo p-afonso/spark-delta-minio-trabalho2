@@ -1,0 +1,7 @@
+﻿id,id_anuncio,id_comprador,valor_proposto,data_proposta,status
+1,1,1,330000.00,2026-01-12,recusada
+2,1,2,345000.00,2026-01-14,aceita
+3,2,3,265000.00,2026-01-16,em_analise
+4,3,4,190000.00,2026-01-22,aceita
+5,5,5,155000.00,2026-02-06,em_analise
+6,6,1,495000.00,2026-02-12,em_analise

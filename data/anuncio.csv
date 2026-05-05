@@ -1,0 +1,9 @@
+﻿id,id_maquina,id_vendedor,preco,data_publicacao,status
+1,1,1,350000.00,2026-01-10,disponivel
+2,2,2,280000.00,2026-01-15,disponivel
+3,3,3,195000.00,2026-01-20,vendido
+4,4,4,420000.00,2026-02-01,disponivel
+5,5,1,160000.00,2026-02-05,em_negociacao
+6,6,2,510000.00,2026-02-10,disponivel
+7,7,3,390000.00,2026-02-15,disponivel
+8,8,4,475000.00,2026-02-20,disponivel

@@ -1,0 +1,9 @@
+﻿id,id_modelo,ano_fabricacao,numero_serie,horas_uso,estado_conservacao
+1,1,2018,CAT320D-2018-001,4500,bom
+2,2,2020,JCB3CX-2020-002,2100,otimo
+3,3,2017,VOL90F-2017-003,6800,regular
+4,4,2019,KOM210-2019-004,3200,bom
+5,5,2016,CAS580-2016-005,8900,regular
+6,6,2021,CAT330-2021-006,1500,otimo
+7,7,2022,JCB5CX-2022-007,800,otimo
+8,8,2022,VOLL110-2022-008,1200,otimo
