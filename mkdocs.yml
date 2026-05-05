@@ -2,7 +2,7 @@
 site_description: Trabalho 2 - Pipeline de Dados com Delta Lake, MinIO e SQL Server
 site_author: Gabriel Pagnan, Pedro Afonso, Luan
 docs_dir: docs
-repo_url: https://github.com/seu-usuario/spark-delta-minio-trabalho2
+repo_url: https://github.com/p-afonso/spark-delta-minio-trabalho2
 repo_name: spark-delta-minio-trabalho2
 edit_uri: ""
 
